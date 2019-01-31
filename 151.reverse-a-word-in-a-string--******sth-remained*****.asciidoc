@@ -17,7 +17,6 @@ public:
 	reverse(s.begin(), s.end());
 	left = 0;
 	right = 0;
-
 	while (right < s.size())
 	{
 		while (s[right] != ' ')
