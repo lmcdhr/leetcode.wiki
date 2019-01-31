@@ -1,0 +1,60 @@
+原始思路：先从两头去空格，识别出每个单词，单词（in place algorithm）互换；
+原始思路问题：每个单词不一样长。。。。
+思路1：reverse(s.begin(),s.end()) ->掐头去尾，每个单词自己in place互换；
++++C++
+class Solution {
+public:
+    void reverseWords(string &s) {
+	int left = 0;
+	int right = s.size()-1;
+	char mid;
+	while (s[left] == ' ')
+		left++;
+	while (s[right] == ' ')
+		right--;
+	s.erase(right+1, s.size() - right -1);
+	s.erase(0, left );
+	reverse(s.begin(), s.end());
+	left = 0;
+	right = 0;
+
+	while (right < s.size())
+	{
+		while (s[right] != ' ')
+		{
+			if (right == s.size() - 1)
+			{
+				right = right;
+				break;
+			}
+			else
+				right++;
+		}
+		if (right < s.size() - 1)
+			right--;
+		else
+			right = right;
+		int a = right;
+		while (left < right)
+		{
+			mid = s[left];
+			s[left] = s[right];
+			s[right] = mid;
+			right--;
+			left++;
+		}
+		left = a+1;
+		right=left;
+		while (s[right] == ' ')
+			right++;
+		right--;
+		if (right - left > 0)
+			s.erase(left, (right - left));
+		left++;
+		right = left;
+	}  
+    }
+};
++++
+思路2：使用递归（大佬提供）；
+思路3：使用stringsteam；
